@@ -35,6 +35,24 @@ img { width:100%; display:block; border-radius:16px; }
 .badge { display:inline-block; padding:6px 10px; border-radius:999px; background:var(--soft); color:var(--accent); font-size:.88rem; font-weight:700; margin-right:6px; margin-bottom:6px; }
 .note { color:var(--sub); font-size:.94rem; }
 footer { color:var(--sub); font-size:.88rem; margin-top:36px; padding-bottom:48px; }
+
+.matrix-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 16px; }
+.metric-card { background:var(--soft); border-radius:18px; padding:18px; border:1px solid var(--line); }
+.metric-label { font-size:.85rem; color:var(--sub); margin-bottom:6px; }
+.metric-value { font-size:1.02rem; font-weight:700; color:var(--accent); line-height:1.5; }
+.score-legend { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 18px; }
+.legend-chip { display:inline-block; padding:6px 10px; border-radius:999px; background:#f3fbfc; color:var(--accent); font-size:.84rem; font-weight:700; border:1px solid #d8ecef; }
+.scoreboard { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.score-item { border:1px solid var(--line); border-radius:20px; padding:18px; background:#fff; }
+.score-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.score-head h3 { margin:0; font-size:1rem; line-height:1.4; }
+.score-total { white-space:nowrap; font-weight:800; color:var(--accent); }
+.bar-row { display:grid; grid-template-columns:112px 1fr 24px; align-items:center; gap:10px; margin:9px 0; }
+.bar-row span { font-size:.85rem; color:var(--sub); line-height:1.3; }
+.bar-track { height:10px; background:#edf1f3; border-radius:999px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg, var(--accent2), var(--accent)); }
+@media (max-width: 980px) { .matrix-summary-grid,.scoreboard { grid-template-columns:1fr; } .bar-row { grid-template-columns:96px 1fr 24px; } }
+
 @media (max-width: 980px) { .content-wrapper { display:block; } .sidebar { width:auto; height:auto; position:relative; } .main-content { padding:24px; } .grid-2,.decision-matrix,.process-container,.selected-card .card-grid,.kpis { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -50,7 +68,7 @@ footer { color:var(--sub); font-size:.88rem; margin-top:36px; padding-bottom:48p
 <li><a href='#selection'>3. 선정 상품</a></li>
 <li><a href='#matrix'>4. 판단 매트릭스</a></li>
 <li><a href='#catalog'>5. 전체 상품 리스트</a></li>
-<li><a href='#sources'>6. 출처</a></li>
+
 </ul>
 </aside>
 <main class='main-content'>
@@ -71,7 +89,7 @@ footer { color:var(--sub); font-size:.88rem; margin-top:36px; padding-bottom:48p
 <div class='grid-2'>
 <div>
 <p><span class='badge'>공간 키워드</span><span class='badge'>도시적 미니멀</span><span class='badge'>고에너지</span><span class='badge'>사진 친화</span></p>
-<p>EEF SYDNEY는 노출 콘크리트와 미니멀한 가구, 빠른 음악, 높은 시각적 완성도가 핵심입니다. 조용히 오래 체류하는 서사보다 짧게 들러도 강한 인상을 남기는 구성이 어울립니다. 따라서 쇼룸 상품도 설명이 길게 필요한 고관여 상품보다, 한 번 보고 바로 용도를 이해할 수 있는 제품이 유리합니다.</p>
+<p>제공된 지시문 기준으로는 EEF 공간 디테일의 확정 근거가 부족하므로, 본 제안은 1층 쇼룸 DP 적합성과 짧은 체류 동선 기준으로만 판단했습니다. 따라서 설명이 길게 필요한 고관여 상품보다, 한 번 보고 바로 용도를 이해할 수 있는 제품이 유리합니다.</p>
 <div class='insight-box'>핵심 판단: 캠핑 카테고리라도 실제 대형 장비 감성보다 작은 반려동물 아웃도어 오브제와 액세서리 조합이 EEF 무드에 더 잘 맞습니다.</div>
 </div>
 <div class='decision-matrix'>
@@ -213,14 +231,86 @@ footer { color:var(--sub); font-size:.88rem; margin-top:36px; padding-bottom:48p
 
 <section id='matrix' class='card'>
 <h2>판단 매트릭스</h2>
-<p class='note'>점수 기준 1~5. 공간 적합성은 EEF 비주얼과의 합, 테마 전달력은 캠핑 쇼룸 콘셉트 전달, 충동구매성은 즉시 구매 가능성, 진열 효율은 소형/배치 용이성 기준.</p>
-<div class='table-wrap'>
-<table>
-<thead><tr><th>상품</th><th>공간 적합성</th><th>테마 전달력</th><th>충동구매성</th><th>진열 효율</th></tr></thead>
-<tbody><tr><td>쿼드 펫 코트 캠핑 반려동물 침대</td><td>5</td><td>5</td><td>2</td><td>3</td></tr><tr><td>Doggy Tales 로프 리쉬 1.5M</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><td>PetPlay 디럭스 트레이닝 파우치</td><td>4</td><td>4</td><td>5</td><td>4</td></tr><tr><td>PetPlay 아웃도어 보울</td><td>4</td><td>3</td><td>5</td><td>4</td></tr><tr><td>PetPlay 애견 배변봉투 디스펜서 (그린)</td><td>3</td><td>3</td><td>5</td><td>4</td></tr><tr><td>PetPlay 캠핑장비 콜렉션 (텐트)</td><td>5</td><td>5</td><td>4</td><td>3</td></tr><tr><td>PetPlay 캠핑장비 콜렉션 (랜턴)</td><td>4</td><td>5</td><td>4</td><td>3</td></tr><tr><td>PetPlay 로프볼 장난감 (브라운)</td><td>3</td><td>3</td><td>5</td><td>4</td></tr></tbody>
-</table>
+<p class='note'>점수 기준 1~5. 공간 적합성, 테마 전달력, 충동구매성, 진열 효율을 그래프형 카드로 비교했습니다.</p>
+<div class='matrix-summary-grid'>
+  <div class='metric-card'>
+    <div class='metric-label'>공간 적합성 최상위</div>
+    <div class='metric-value'>쿼드 펫 코트, 텐트</div>
+  </div>
+  <div class='metric-card'>
+    <div class='metric-label'>충동구매성 최상위</div>
+    <div class='metric-value'>파우치, 보울, 디스펜서, 로프볼</div>
+  </div>
+  <div class='metric-card'>
+    <div class='metric-label'>테마 전달력 최상위</div>
+    <div class='metric-value'>쿼드 펫 코트, 텐트, 랜턴</div>
+  </div>
 </div>
-<div class='insight-box'>선정 로직: 하네스 다품종보다 로프/파우치/보울/오브제의 조합이 EEF 고객 동선과 선물 수요, 촬영 친화성을 더 잘 만족합니다.</div>
+<div class='score-legend'>
+  <span class='legend-chip'>공간 적합성</span>
+  <span class='legend-chip'>테마 전달력</span>
+  <span class='legend-chip'>충동구매성</span>
+  <span class='legend-chip'>진열 효율</span>
+</div>
+<div class='scoreboard'>
+  <div class='score-item'>
+    <div class='score-head'><h3>쿼드 펫 코트 캠핑 반려동물 침대</h3><span class='score-total'>15 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v2' style='width:40%'></div></div><strong>2</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>Doggy Tales 로프 리쉬 1.5M</h3><span class='score-total'>16 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 디럭스 트레이닝 파우치</h3><span class='score-total'>17 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 아웃도어 보울</h3><span class='score-total'>16 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 애견 배변봉투 디스펜서 (그린)</h3><span class='score-total'>15 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 캠핑장비 콜렉션 (텐트)</h3><span class='score-total'>17 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 캠핑장비 콜렉션 (랜턴)</h3><span class='score-total'>16 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+  </div>
+  <div class='score-item'>
+    <div class='score-head'><h3>PetPlay 로프볼 장난감 (브라운)</h3><span class='score-total'>15 / 20</span></div>
+    <div class='bar-row'><span>공간 적합성</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+    <div class='bar-row'><span>테마 전달력</span><div class='bar-track'><div class='bar-fill v3' style='width:60%'></div></div><strong>3</strong></div>
+    <div class='bar-row'><span>충동구매성</span><div class='bar-track'><div class='bar-fill v5' style='width:100%'></div></div><strong>5</strong></div>
+    <div class='bar-row'><span>진열 효율</span><div class='bar-track'><div class='bar-fill v4' style='width:80%'></div></div><strong>4</strong></div>
+  </div>
+</div>
+<div class='insight-box'>선정 로직: 하네스 다품종보다 로프, 파우치, 보울, 오브제의 조합이 EEF 1층 쇼룸의 짧은 체류 동선과 선물 수요에 더 잘 맞습니다.</div>
 </section>
 
 <section id='catalog' class='card'>
@@ -229,22 +319,9 @@ footer { color:var(--sub); font-size:.88rem; margin-top:36px; padding-bottom:48p
 <div class='table-wrap'>
 <table>
 <thead><tr><th>페이지</th><th>브랜드</th><th>상품명</th><th>판매가</th></tr></thead>
-<tbody><tr><td>1</td><td>KOVEA</td><td><a href='https://kovea.co.kr/product/%EC%BF%BC%EB%93%9C-%ED%8E%AB-%EC%BD%94%ED%8A%B8-%EC%BA%A0%ED%95%91-%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%B9%A8%EB%8C%80/3063/category/814/display/1/' target='_blank'>쿼드 펫 코트 캠핑 반려동물 침대</a></td><td>45,000원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EB%A1%9C%ED%94%84-%EB%A6%AC%EC%89%AC-15m/2385/category/814/display/1/' target='_blank'>Doggy Tales 로프 리쉬 1.5M</a></td><td>14,400원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EB%A6%AC%EC%96%BC%ED%8A%B8%EB%A6%AC-%ED%95%98%ED%8A%B8-%ED%95%98%EB%84%A4%EC%8A%A4/2384/category/814/display/1/' target='_blank'>Doggy Tales 리얼트리 하트 하네스</a></td><td>27,000원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%ED%8C%A8%ED%84%B4-%ED%95%98%ED%8A%B8-%ED%95%98%EB%84%A4%EC%8A%A4/2383/category/814/display/1/' target='_blank'>Doggy Tales 패턴 하트 하네스</a></td><td>25,200원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EC%8A%A4%ED%85%9D-v%ED%98%95-%ED%95%98%EB%84%A4%EC%8A%A4/2382/category/814/display/1/' target='_blank'>Doggy Tales 스텝 V형 하네스</a></td><td>25,200원</td></tr><tr><td>1</td><td>PetPlay</td><td><a href='https://kovea.co.kr/product/petplay-%EB%94%94%EB%9F%AD%EC%8A%A4-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%8C%8C%EC%9A%B0%EC%B9%98/2376/category/814/display/1/' target='_blank'>PetPlay 디럭스 트레이닝 파우치</a></td><td>13,200원</td></tr><tr><td>1</td><td>PetPlay</td><td><a href='https://kovea.co.kr/product/petplay-%EC%95%84%EC%9B%83%EB%8F%84%EC%96%B4-%EB%B3%B4%EC%9A%B8/2375/category/814/display/1/' target='_blank'>PetPlay 아웃도어 보울</a></td><td>9,600원</td></tr><tr><td>1</td><td>Pet... [truncated]
+<tbody><tr><td>1</td><td>KOVEA</td><td><a href='https://kovea.co.kr/product/%EC%BF%BC%EB%93%9C-%ED%8E%AB-%EC%BD%94%ED%8A%B8-%EC%BA%A0%ED%95%91-%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC-%EC%B9%A8%EB%8C%80/3063/category/814/display/1/' target='_blank'>쿼드 펫 코트 캠핑 반려동물 침대</a></td><td>45,000원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EB%A1%9C%ED%94%84-%EB%A6%AC%EC%89%AC-15m/2385/category/814/display/1/' target='_blank'>Doggy Tales 로프 리쉬 1.5M</a></td><td>14,400원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EB%A6%AC%EC%96%BC%ED%8A%B8%EB%A6%AC-%ED%95%98%ED%8A%B8-%ED%95%98%EB%84%A4%EC%8A%A4/2384/category/814/display/1/' target='_blank'>Doggy Tales 리얼트리 하트 하네스</a></td><td>27,000원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%ED%8C%A8%ED%84%B4-%ED%95%98%ED%8A%B8-%ED%95%98%EB%84%A4%EC%8A%A4/2383/category/814/display/1/' target='_blank'>Doggy Tales 패턴 하트 하네스</a></td><td>25,200원</td></tr><tr><td>1</td><td>Doggy Tales</td><td><a href='https://kovea.co.kr/product/doggy-tales-%EC%8A%A4%ED%85%9D-v%ED%98%95-%ED%95%98%EB%84%A4%EC%8A%A4/2382/category/814/display/1/' target='_blank'>Doggy Tales 스텝 V형 하네스</a></td><td>25,200원</td></tr><tr><td>1</td><td>PetPlay</td><td><a href='https://kovea.co.kr/product/petplay-%EB%94%94%EB%9F%AD%EC%8A%A4-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%8C%8C%EC%9A%B0%EC%B9%98/2376/category/814/display/1/' target='_blank'>PetPlay 디럭스 트레이닝 파우치</a></td><td>13,200원</td></tr><tr><td>1</td><td>PetPlay</td><td><a href='https://kovea.co.kr/product/petplay-%EC%95%84%EC%9B%83%EB%8F%84%EC%96%B4-%EB%B3%B4%EC%9A%B8/2375/category/814/display/1/' target='_blank'>PetPlay 아웃도어 보울</a></td><td>9,600원</td></tr><tr><td>1</td><td>PetPlay
 </table>
 </div>
-</section>
-
-<section id='sources' class='card'>
-<h2>출처 및 작업 메모</h2>
-<ul>
-<li>[출처: 첨부 문서] /Users/ganghyeon-ug/obsidian-vault/seCall/research/캠핑 상품 소싱 프로젝트 To. agent.md</li>
-<li>[출처: 상품 목록] https://kovea.co.kr/product/list.html?cate_no=814</li>
-<li>[출처: 상품 목록 2페이지] https://kovea.co.kr/product/list.html?cate_no=814&page=2</li>
-<li>[출처: 상품 목록 3페이지] https://kovea.co.kr/product/list.html?cate_no=814&page=3</li>
-<li>[출처: EEF 사실 문서] ./data/stores/EEF coffee/store_info.md</li>
-<li>[출처: PM 스킬 참고] ../claude_agent/FNB_agent/project_analysis_with_pm_skills.md, ../claude_agent/FNB_agent/pm-skills/pm-skills-router-agent-strategy.md</li>
-</ul>
-<p class='note'>PM 스킬 라이브러리는 현재 로컬 상위 경로에 문서 형태로 존재하는 내용을 참고했습니다. 본 작업에서는 그중 포지셔닝, 가치 제안, 트레이드오프 관점을 차용해 쇼룸 셀렉션 판단 기준을 세웠습니다.</p>
 </section>
 
 <footer>
